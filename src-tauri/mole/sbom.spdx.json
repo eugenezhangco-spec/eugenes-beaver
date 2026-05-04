@@ -1,0 +1,87 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "spdxVersion": "SPDX-2.3",
+  "name": "SBOM-SPDX-mole-1.36.3",
+  "creationInfo": {
+    "created": "2026-05-03T13:02:21Z",
+    "creators": [
+      "Tool: https://github.com/Homebrew/brew@5.1.7"
+    ]
+  },
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://formulae.brew.sh/spdx/mole-1.36.3.json",
+  "documentDescribes": [
+    "SPDXRef-Archive-mole-src",
+    "SPDXRef-Compiler",
+    "SPDXRef-Bottle-mole"
+  ],
+  "files": [],
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-Archive-mole-src",
+      "name": "mole",
+      "versionInfo": "1.36.3",
+      "filesAnalyzed": false,
+      "licenseDeclared": "NOASSERTION",
+      "builtDate": "2026-04-29T07:21:09Z",
+      "licenseConcluded": "MIT",
+      "downloadLocation": "https://github.com/tw93/Mole/archive/refs/tags/V1.36.3.tar.gz",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [],
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0257c0a47e9c766eafb81dd6b6221f1f74f864336c26b7570fcac0e427138f53"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Compiler",
+      "name": "clang",
+      "versionInfo": "26.3",
+      "filesAnalyzed": false,
+      "licenseDeclared": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "checksums": [],
+      "externalRefs": []
+    },
+    {
+      "SPDXID": "SPDXRef-Bottle-mole",
+      "name": "mole",
+      "versionInfo": "1.36.3",
+      "filesAnalyzed": false,
+      "licenseDeclared": "NOASSERTION",
+      "builtDate": "2026-04-29T07:21:09Z",
+      "licenseConcluded": "MIT",
+      "downloadLocation": "https://ghcr.io/v2/homebrew/core/mole/blobs/sha256:3053b209de4e8f77edd2203e043a2696de19a3005bc9d674a3c255823e6c42a3",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:brew/homebrew/core/mole@1.36.3",
+          "referenceType": "purl"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3053b209de4e8f77edd2203e043a2696de19a3005bc9d674a3c255823e6c42a3"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-File-mole",
+      "relationshipType": "PACKAGE_OF",
+      "relatedSpdxElement": "SPDXRef-Archive-mole-src"
+    },
+    {
+      "spdxElementId": "SPDXRef-Compiler",
+      "relationshipType": "BUILD_TOOL_OF",
+      "relatedSpdxElement": "SPDXRef-Package-mole-src"
+    }
+  ]
+}
