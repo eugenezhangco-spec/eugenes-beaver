@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { invoke } from "@tauri-apps/api/core";
 import { InstalledApp } from "../types/mole";
 import { moListApps, moUninstall, moUninstallConfirm, lastSessionStats, OperationStats } from "../hooks/useMo";
 import { CompletionCard } from "./CompletionCard";
@@ -63,6 +64,25 @@ export function AppUninstaller() {
     try {
       await moUninstallConfirm(selected.uninstall_name);
       const s = await lastSessionStats("uninstall");
+
+      // Verify the app was actually removed. Apple-bundled apps like GarageBand,
+      // iMovie, Pages etc. are owned by root and silently fail without admin.
+      const stillThere = await invoke<boolean>("path_exists", { path: selected.path });
+      if (stillThere) {
+        const isAppleApp = selected.bundle_id.startsWith("com.apple.");
+        if (isAppleApp) {
+          setError(
+            `${selected.name} is an Apple system app that ships with macOS. It can't be removed without your administrator password — and even then, macOS may reinstall it during the next system update.\n\nIf you really want to remove it, open Terminal and run:\nsudo rm -rf "${selected.path}"`,
+          );
+        } else {
+          setError(
+            `${selected.name} couldn't be fully removed. Some of its files need administrator permission to delete. Try quitting the app first if it's running, then try again.`,
+          );
+        }
+        setState("error");
+        return;
+      }
+
       setStats(s);
       setState("done");
     } catch (e) {
@@ -262,11 +282,21 @@ export function AppUninstaller() {
       )}
 
       {state === "error" && (
-        <div style={{ paddingTop: 40, textAlign: "center" }}>
-          <div style={{ fontSize: 13, color: "var(--accent-red)", marginBottom: 12 }}>{error}</div>
-          <button onClick={loadApps} style={{ padding: "6px 16px", borderRadius: 8, background: "var(--bg-card)", border: "1px solid var(--border)", color: "var(--text-primary)", cursor: "pointer", fontSize: 13 }}>
-            Try again
-          </button>
+        <div style={{ paddingTop: 24, display: "flex", flexDirection: "column", alignItems: "center", gap: 16, maxWidth: 480, margin: "0 auto" }}>
+          <div style={{ width: 48, height: 48, borderRadius: 24, background: "color-mix(in srgb, var(--accent-orange) 16%, transparent)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24, color: "var(--accent-orange)" }}>
+            !
+          </div>
+          <div style={{ fontSize: 14, color: "var(--text-primary)", textAlign: "center", whiteSpace: "pre-wrap", lineHeight: 1.55 }}>
+            {error}
+          </div>
+          <div style={{ display: "flex", gap: 8 }}>
+            <button onClick={() => { setSelected(null); setPreviewLines([]); setError(""); setState("list"); }} style={{ padding: "8px 18px", borderRadius: 8, background: "var(--bg-card)", border: "1px solid var(--border)", color: "var(--text-primary)", cursor: "pointer", fontSize: 13 }}>
+              Back to list
+            </button>
+            <button onClick={loadApps} style={{ padding: "8px 18px", borderRadius: 8, background: "var(--accent-blue)", border: "none", color: "#fff", cursor: "pointer", fontSize: 13, fontWeight: 600 }}>
+              Refresh
+            </button>
+          </div>
         </div>
       )}
     </div>

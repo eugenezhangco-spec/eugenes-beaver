@@ -195,7 +195,8 @@ function MoleLogo() {
 export function Sidebar({ active, onNav }: SidebarProps) {
   return (
     <aside
-      className="drag-region flex flex-col"
+      data-tauri-drag-region
+      className="flex flex-col"
       style={{
         width: 220,
         minWidth: 220,
@@ -205,10 +206,10 @@ export function Sidebar({ active, onNav }: SidebarProps) {
         flexShrink: 0,
       }}
     >
-      <div style={{ height: 32 }} className="drag-region" />
+      <div data-tauri-drag-region style={{ height: 32 }} />
 
       <div
-        className="drag-region"
+        data-tauri-drag-region
         style={{ padding: "4px 16px 16px" }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>

@@ -155,6 +155,11 @@ async fn last_mo_session(command: String) -> Result<String, String> {
 }
 
 #[tauri::command]
+async fn path_exists(path: String) -> bool {
+    std::path::Path::new(&path).exists()
+}
+
+#[tauri::command]
 async fn reveal_in_finder(path: String) -> Result<(), String> {
     Command::new("open")
         .arg("-R")
@@ -168,7 +173,7 @@ async fn reveal_in_finder(path: String) -> Result<(), String> {
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
-        .invoke_handler(tauri::generate_handler![run_mo, run_mo_confirm, analyze_disk, reveal_in_finder, last_mo_session])
+        .invoke_handler(tauri::generate_handler![run_mo, run_mo_confirm, analyze_disk, reveal_in_finder, last_mo_session, path_exists])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

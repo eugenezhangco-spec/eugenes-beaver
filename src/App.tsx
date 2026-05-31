@@ -28,7 +28,7 @@ function App() {
       <Sidebar active={page} onNav={setPage} />
       <main style={{ flex: 1, display: "flex", flexDirection: "column", overflow: "hidden" }}>
         <div
-          className="drag-region"
+          data-tauri-drag-region
           style={{
             height: 38,
             display: "flex",
